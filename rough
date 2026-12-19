@@ -1,0 +1,151 @@
+ C:\Projects_ML\namaz-finder> docker compose down   ctivity" details="HTTP/2 connection successful" run_id=bdea2fb8-2848-4561-9805-0d4fa647e218 status=pass target=region
+[+] down 4/4nel.com
+ ✔ Container namaz-finder-web-1 Removed                                                                                                                                1.0s
+ ✔ Container namaz-finder-api-1 Removed                                                                                                                                1.6s
+ ✔ Container namaz-finder-db-1  Removed                                                                                                                                0.6s
+ ✔ Network namaz-finder_default Removed                                                                                                                                0.3s
+PS C:\Projects_ML\namaz-finder> ing graceful shutdown due to signal interrupt ...
+ *  History restored 
+
+PS C:\Projects_ML\namaz-finder> notepad .env 
+PS C:\Projects_ML\namaz-finder> docker compose up --build -d
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+PS C:\Projects_ML\namaz-finder> docker compose up --build -d
+[+] Building 47.7s (9/10)                                                                                                                                                    
+ => [internal] load local bake definitions                                                                                                                              0.0s
+ => => reading from stdin 527B                                                                                                                                          0.0s
+ => [internal] load build definition from Dockerfile                                                                                                                    0.2s
+ => => transferring dockerfile: 637B                                                                                                                                    0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim                                                                                                     7.0s
+ => [internal] load .dockerignore                                                                                                                                       0.2s
+ => => transferring context: 2B                                                                                                                                         0.0s
+ => [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                                               0.2s
+ => => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                                               0.2s
+ => [internal] load build context                                                                                                                                       0.4s
+ => => transferring context: 174.89kB                                                                                                                                   0.3s
+ => CACHED [2/5] WORKDIR /app                                                                                                                                           0.0s
+ => [3/5] COPY requirements.txt .                                                                                                                                       0.2s
+ => ERROR [4/5] RUN pip install --no-cache-dir -r requirements.txt                                                                                                     38.5s
+------                                                                                                                                                                       
+ > [4/5] RUN pip install --no-cache-dir -r requirements.txt:
+7.312 Collecting fastapi==0.166.0 (from -r requirements.txt (line 1))
+7.660   Downloading fastapi-0.166.0-py3-none-any.whl.metadata (27 kB)
+8.233 Collecting uvicorn==0.56.0 (from uvicorn[standard]==0.56.0->-r requirements.txt (line 2))
+8.252   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+20.48 Collecting SQLAlchemy==2.1.10 (from SQLAlchemy[asyncio]==2.1.10->-r requirements.txt (line 3))
+20.49   Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+22.18 Collecting asyncpg==0.32.0 (from -r requirements.txt (line 4))
+22.19   Downloading asyncpg-0.32.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (4.4 kB)
+22.99 Collecting GeoAlchemy2==0.21.0 (from -r requirements.txt (line 5))
+23.22   Downloading geoalchemy2-0.21.0-py3-none-any.whl.metadata (2.2 kB)
+23.34 Collecting alembic==1.20.1 (from -r requirements.txt (line 6))
+23.35   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+26.19 Collecting pydantic==2.14.4 (from -r requirements.txt (line 7))
+26.20   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+27.31 Collecting pydantic-settings==2.16.4 (from -r requirements.txt (line 8))
+27.33   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+27.41 Collecting httpx==0.29.0 (from -r requirements.txt (line 9))
+27.72   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+28.52 Collecting argon2-cffi==25.1.0 (from -r requirements.txt (line 10))
+28.53   Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+28.71 Collecting PyJWT==2.7.0 (from -r requirements.txt (line 11))
+28.94   Downloading PyJWT-2.7.0-py3-none-any.whl.metadata (4.1 kB)
+30.55 Collecting python-multipart==0.0.34 (from -r requirements.txt (line 12))
+30.64   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+36.89 ERROR: Could not find a version that satisfies the requirement pillow==13.0.0.post1 (from versions: 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7.0, 1.7.1, 1.7.2, 1.7.3, 1.7.4, 1.7.5, 1.7.6, 1.7.7, 1.7.8, 2.0.0, 2.1.0, 2.2.0, 2.2.1, 2.2.2, 2.3.0, 2.3.1, 2.3.2, 2.4.0, 2.5.0, 2.5.1, 2.5.2, 2.5.3, 2.6.0, 2.6.1, 2.6.2, 2.7.0, 2.8.0, 2.8.1, 2.8.2, 2.9.0, 3.0.0, 3.1.0rc1, 3.1.0, 3.1.1, 3.1.2, 3.2.0, 3.3.0, 3.3.1, 3.3.2, 3.3.3, 3.4.0, 3.4.1, 3.4.2, 4.0.0, 4.1.0, 4.1.1, 4.2.0, 4.2.1, 4.3.0, 5.0.0, 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.4.1, 6.0.0, 6.1.0, 6.2.0, 6.2.1, 6.2.2, 7.0.0, 7.1.0, 7.1.1, 7.1.2, 7.2.0, 8.0.0, 8.0.1, 8.1.0, 8.1.1, 8.1.2, 8.2.0, 8.3.0, 8.3.1, 8.3.2, 8.4.0, 9.0.0, 9.0.1, 9.1.0, 9.1.1, 9.2.0, 9.3.0, 9.4.0, 9.5.0, 10.0.0, 10.0.1, 10.1.0, 10.2.0, 10.3.0, 10.4.0, 11.0.0, 11.1.0, 11.2.1, 11.3.0, 12.0.0, 12.1.0, 12.1.1, 12.2.0, 12.3.0, 13.0.0)
+37.39 
+37.39 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+37.39 [notice] To update, run: pip install --upgrade pip
+37.39 ERROR: No matching distribution found for pillow==13.0.0.post1
+------
+[+] up 0/1
+ - Image namaz-finder-api Building                                                                                                                                      48.1s
+Dockerfile:5
+
+--------------------
+
+   3 |     WORKDIR /app
+
+   4 |     COPY requirements.txt .
+
+   5 | >>> RUN pip install --no-cache-dir -r requirements.txt
+
+   6 |     COPY . .
+
+   7 |     EXPOSE 8000
+
+--------------------
+
+failed to solve: process "/bin/sh -c pip install --no-cache-dir -r requirements.txt" did not complete successfully: exit code: 1
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/d04vubsryubl62vspeonj3vpb
+
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+PS C:\Projects_ML\namaz-finder> docker compose exec api python -m app.cli check-overpass --lat 18.4386 --lng 79.1288
+service "api" is not running        
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+PS C:\Projects_ML\namaz-finder> docker compose exec api python -m app.cli check-overpass --lat 18.4386 --lng 79.1288
+>> docker compose logs api --tail 40
+service "api" is not running
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+PS C:\Projects_ML\namaz-finder> 
+
+
+
+
+
+
+
+
+
+PS C:\Projects_ML\namaz-finder> docker compose up --build -d                                                        
+[+] Building 48.6s (12/12) FINISHED                                                                                                                                          
+ => [internal] load local bake definitions                                                                                                                              0.0s
+ => => reading from stdin 527B                                                                                                                                          0.0s
+ => [internal] load build definition from Dockerfile                                                                                                                    0.1s
+ => => transferring dockerfile: 637B                                                                                                                                    0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim                                                                                                     1.7s
+ => [internal] load .dockerignore                                                                                                                                       0.0s
+ => => transferring context: 2B                                                                                                                                         0.0s
+ => [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                                               0.1s
+ => => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                                               0.1s
+ => [internal] load build context                                                                                                                                       0.1s
+ => => transferring context: 2.17kB                                                                                                                                     0.0s
+ => CACHED [2/5] WORKDIR /app                                                                                                                                           0.0s
+ => [3/5] COPY requirements.txt .                                                                                                                                       0.1s
+ => [4/5] RUN pip install --no-cache-dir -r requirements.txt                                                                                                           32.2s
+ => [5/5] COPY . .                                                                                                                                                      0.4s 
+ => exporting to image                                                                                                                                                 11.8s
+ => => exporting layers                                                                                                                                                 9.5s
+ => => exporting manifest sha256:f0c4fbd2f867453cd5f61eb6468c0b1e00fe4451ad21c03b4f5f6c3119d777ed                                                                       0.0s
+ => => exporting config sha256:0302fa5f2909d006895a432ff1c2e87ed17fdc6732fe9237d955a14525a0a654                                                                         0.0s
+ => => exporting attestation manifest sha256:54b3c26776a0695c734df0134cdc429e949f35040d9a1d62953b9d5c412dbbf6                                                           0.0s
+ => => exporting manifest list sha256:610cd9bc285b251ea58e6a3cf2a9c8043387e6531d2f066698be7022e16e4ba0                                                                  0.1s
+ => => naming to docker.io/library/namaz-finder-api:latest                                                                                                              0.0s
+ => => unpacking to docker.io/library/namaz-finder-api:latest                                                                                                           1.9s
+ => resolving provenance for metadata file                                                                                                                              0.1s
+[+] up 5/5
+ ✔ Image namaz-finder-api       Built                                                                                                                                   49.0s
+ ✔ Network namaz-finder_default Created                                                                                                                                  0.3s
+ ✔ Container namaz-finder-db-1  Healthy                                                                                                                                  8.5s
+ ✔ Container namaz-finder-api-1 Started                                                                                                                                  7.9s
+ ✔ Container namaz-finder-web-1 Started                                                                                                                                  8.2s
+PS C:\Projects_ML\namaz-finder> docker compose exec api python -m app.cli check-overpass --lat 18.4386 --lng 79.1288
+[FAIL] overpass-api.de: HTTP 502 after 0.6s 
+[FAIL] overpass.kumi.systems: JSONDecodeError
+Database: 0 masjids stored, 0 area(s) marked as fetched.
+PS C:\Projects_ML\namaz-finder> docker compose logs api --tail 40
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | JWT_SECRET is unset or shorter than 32 characters: using a random secret for this run, so everyone is signed out whenever the API restarts. Set JWT_SECRET in .env.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+PS C:\Projects_ML\namaz-finder>                                  

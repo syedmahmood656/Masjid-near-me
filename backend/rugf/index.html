@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namaz Finder | SIO Telangana</title>
+
+<style>
+:root {
+  --bg: #08110e;
+  --panel: #12221b;
+  --green: #43d69a;
+  --text: #f3f8f5;
+  --muted: #9aafa5;
+  --border: #294638;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 6%;
+  border-bottom: 1px solid var(--border);
+  background: #0c1913;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.sio-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+}
+
+main {
+  max-width: 1100px;
+  margin: 45px auto;
+  padding: 0 22px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 55px);
+  margin-bottom: 10px;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 7px 15px;
+  margin: 25px 0 15px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 16px;
+}
+
+.search-box input::placeholder {
+  color: #82978d;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.near-btn {
+  width: 100%;
+  background: var(--green);
+  color: #062719;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 15px 0 25px;
+}
+
+.section-title {
+  font-size: 21px;
+  margin: 30px 0 16px;
+}
+
+.masjid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 15px;
+}
+
+.masjid-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.masjid-card:hover {
+  border-color: var(--green);
+  transform: translateY(-3px);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.card-icon {
+  background: #1b3d2e;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-info h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.card-info p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 12px;
+}
+
+.card-bottom {
+  border-top: 1px solid var(--border);
+  margin-top: 15px;
+  padding-top: 12px;
+  color: var(--green);
+  font-size: 12px;
+}
+
+#timingPanel {
+  display: none;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 16px;
+  margin-top: 28px;
+}
+
+#selectedAddress {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.timing-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.timing-row span {
+  color: var(--green);
+}
+
+.timing-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  header { padding: 15px 5%; }
+  .brand { font-size: 16px; }
+  .sio-logo { width: 55px; height: 55px; }
+  main { margin-top: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    🕌 NAMAZ FINDER
+  </div>
+  <img src="sio-logo.png" alt="SIO Telangana" class="sio-logo">
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>Find your <span>Masjid.</span></h1>
+    <p>
+      Discover masjids and find their prayer timings.
+      Your local masjid, just a search away.
+    </p>
+  </section>
+
+  <div class="search-box">
+    🔍
+    <input
+      id="search"
+      type="text"
+      placeholder="Search for a masjid..."
+      oninput="filterMasjids()"
+    >
+  </div>
+
+  <button class="near-btn" onclick="nearbyMessage()">
+    📍 Masjids Near You
+  </button>
+
+  <p class="status" id="status">
+    Search for a masjid to view its details.
+  </p>
+
+  <h2 class="section-title" id="listTitle">
+    Suggested Masjids
+  </h2>
+
+  <div class="masjid-grid" id="masjidList"></div>
+
+  <section id="timingPanel">
+    <h2 id="selectedName"></h2>
+    <p id="selectedAddress"></p>
+
+    <h3>🕌 Prayer Timings</h3>
+    <div id="timings"></div>
+
+    <p class="timing-note">
+      Jamaat timings must be confirmed with each individual
+      masjid. Unverified timings are not displayed.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  NAMAZ FINDER · SIO TELANGANA
+  <br><br>
+  Faith · Community · Unity
+</footer>
+
+<script>
+
+// DEMO ENTRIES — replace with verified masjid information.
+
+const masjids = [
+  {
+    id: "demo1",
+    name: "Jamia Masjid Karimnagar",
+    address: "Karimnagar, Telangana, India"
+  },
+  {
+    id: "demo2",
+    name: "Masjid-e-Noor",
+    address: "Karimnagar, Telangana, India"
+  },
+  {
+    id: "demo3",
+    name: "Masjid-e-Aqsa",
+    address: "Karimnagar, Telangana, India"
+  },
+  {
+    id: "demo4",
+    name: "Masjid-e-Farooq",
+    address: "Karimnagar, Telangana, India"
+  },
+  {
+    id: "demo5",
+    name: "Masjid-e-Bilal",
+    address: "Karimnagar, Telangana, India"
+  }
+];
+
+// Only add timings after confirming them with a masjid.
+
+const verifiedTimings = {};
+
+// Display masjid cards.
+
+function displayMasjids(items) {
+  const list = document.getElementById("masjidList");
+  list.innerHTML = "";
+
+  if (items.length === 0) {
+    list.innerHTML =
+      "<p class='status'>No matching masjids found.</p>";
+    return;
+  }
+
+  items.forEach(masjid => {
+    const card = document.createElement("div");
+    card.className = "masjid-card";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    const icon = document.createElement("div");
+    icon.className = "card-icon";
+    icon.textContent = "🕌";
+
+    const info = document.createElement("div");
+    info.className = "card-info";
+
+    const name = document.createElement("h3");
+    name.textContent = masjid.name;
+
+    const address = document.createElement("p");
+    address.textContent = masjid.address;
+
+    info.append(name, address);
+    top.append(icon, info);
+
+    const bottom = document.createElement("div");
+    bottom.className = "card-bottom";
+    bottom.textContent = "Tap to view prayer timings →";
+
+    card.append(top, bottom);
+    card.onclick = () => showTimings(masjid);
+
+    list.appendChild(card);
+  });
+}
+
+// Search function.
+
+function filterMasjids() {
+  const query = document
+    .getElementById("search")
+    .value.toLowerCase()
+    .trim();
+
+  const filtered = masjids.filter(masjid =>
+    masjid.name.toLowerCase().includes(query)
+  );
+
+  displayMasjids(filtered);
+
+  document.getElementById("listTitle").textContent =
+    query ? "Search Results" : "Suggested Masjids";
+
+  document.getElementById("timingPanel").style.display = "none";
+
+  document.getElementById("status").textContent =
+    query
+      ? filtered.length + " matching masjid(s) found."
+      : "Search for a masjid to view its details.";
+}
+
+// Show prayer timings.
+
+function showTimings(masjid) {
+  const panel = document.getElementById("timingPanel");
+
+  panel.style.display = "block";
+
+  document.getElementById("selectedName").textContent =
+    masjid.name;
+
+  document.getElementById("selectedAddress").textContent =
+    masjid.address;
+
+  const timingArea = document.getElementById("timings");
+  timingArea.innerHTML = "";
+
+  const timings = verifiedTimings[masjid.id] || {};
+
+  const prayers = [
+    "Fajr",
+    "Dhuhr",
+    "Asr",
+    "Maghrib",
+    "Isha"
+  ];
+
+  prayers.forEach(prayer => {
+    const row = document.createElement("div");
+    row.className = "timing-row";
+
+    const name = document.createElement("strong");
+    name.textContent = prayer;
+
+    const time = document.createElement("span");
+    time.textContent = timings[prayer] || "Not verified yet";
+
+    row.append(name, time);
+    timingArea.appendChild(row);
+  });
+
+  panel.scrollIntoView({ behavior: "smooth" });
+}
+
+// Nearby feature will be integrated after API review.
+
+function nearbyMessage() {
+  document.getElementById("status").textContent =
+    "Nearby masjid discovery is awaiting Google Maps API integration.";
+}
+
+// Initial display.
+
+displayMasjids(masjids);
+
+</script>
+
+</body>
+</html>

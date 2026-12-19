@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F5C46">
+  <meta name="robots" content="noindex">
+  <title>Organiser panel | Namaz Finder</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5C46'/%3E%3Cpath d='M38 14a18 18 0 1 0 12 28A14 14 0 0 1 38 14z' fill='%23C9A24B'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script type="module" src="../js/admin/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#admin-main" data-s="skipToContent"></a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img id="brand-logo" class="brand-logo" src="../assets/sio-logo.png" alt="" width="40" height="40">
+        <div class="brand-text">
+          <span class="brand-name" data-s="appName"></span>
+          <span class="brand-org" data-s="adminBrand"></span>
+        </div>
+      </div>
+      <a class="header-btn" href="../" data-s="backToSite"></a>
+    </div>
+  </header>
+
+  <div id="admin-root" class="admin-root"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>

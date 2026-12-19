@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F5C46">
+  <title>Namaz Finder | SIO Telangana</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5C46'/%3E%3Cpath d='M38 14a18 18 0 1 0 12 28A14 14 0 0 1 38 14z' fill='%23C9A24B'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app" data-s="skipToContent"></a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img id="brand-logo" class="brand-logo" src="assets/sio-logo.png" alt="" width="40" height="40">
+        <div class="brand-text">
+          <span class="brand-name" data-s="appName"></span>
+          <span class="brand-org" data-s="orgName"></span>
+        </div>
+      </div>
+      <button id="btn-qibla" class="header-btn" type="button"><span id="btn-qibla-icon" aria-hidden="true"></span><span data-s="qibla"></span></button>
+    </div>
+  </header>
+
+  <main id="app" data-view="list" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" data-s="heroTitle"></h1>
+      <p class="hero-text" data-s="heroText"></p>
+      <div class="hero-actions">
+        <button id="btn-locate" class="btn btn-primary btn-lg" type="button" data-s="useLocation"></button>
+        <button id="btn-manual" class="btn btn-secondary btn-lg" type="button" data-s="chooseManual"></button>
+      </div>
+      <p id="hero-message" class="hero-message" role="status" hidden></p>
+      <div id="saved-place" class="saved-place" hidden>
+        <span id="saved-place-label" class="saved-label"></span>
+        <button id="saved-place-use" class="link-btn" type="button" data-s="useSavedPlace"></button>
+        <button id="saved-place-clear" class="link-btn" type="button" data-s="clearSavedPlace"></button>
+      </div>
+      <p class="privacy" data-s="privacyNote"></p>
+    </section>
+
+    <section id="discover" class="discover" hidden>
+      <div class="controls">
+        <div id="radius-chips" class="chips" role="radiogroup" data-s-aria="radiusLabel"></div>
+        <div class="seg" role="group" data-s-aria="viewLabel">
+          <button type="button" data-view-btn="list" aria-pressed="true" data-s="viewList"></button>
+          <button type="button" data-view-btn="map" aria-pressed="false" data-s="viewMap"></button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div id="list-pane" class="list-pane">
+          <p id="summary" class="summary"></p>
+          <div id="results-wrap" aria-busy="false">
+            <div id="results" class="results"></div>
+          </div>
+        </div>
+
+        <div id="map-pane" class="map-pane">
+          <div id="map" class="map" role="region" data-s-aria="mapLabel"></div>
+          <div id="pin-bar" class="pin-bar" hidden>
+            <p id="pin-text" role="status"></p>
+            <div class="pin-actions">
+              <button id="pin-cancel" class="btn btn-ghost btn-sm" type="button" data-s="pinCancel"></button>
+              <button id="pin-confirm" class="btn btn-primary btn-sm" type="button" disabled data-s="pinConfirm"></button>
+            </div>
+          </div>
+          <div id="map-peek" class="map-peek" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer"><p data-s="footer"></p></footer>
+
+  <dialog id="dlg-manual" class="sheet" aria-labelledby="manual-title">
+    <div class="sheet-head">
+      <h2 id="manual-title" data-s="manualTitle"></h2>
+      <form method="dialog"><button class="icon-btn" data-s-aria="close"><span aria-hidden="true">&times;</span></button></form>
+    </div>
+    <form id="geo-form" role="search" autocomplete="off">
+      <label for="geo-input" class="field-label" data-s="manualLabel"></label>
+      <input id="geo-input" class="input" type="search" enterkeyhint="search" maxlength="200" data-s-placeholder="manualPlaceholder">
+    </form>
+    <p id="geo-status" class="geo-status" role="status" aria-live="polite"></p>
+    <ul id="geo-results" class="geo-results"></ul>
+    <p class="or" data-s="manualOr"></p>
+    <button id="btn-drop-pin" class="btn btn-secondary btn-block" type="button" data-s="dropPin"></button>
+  </dialog>
+
+  <dialog id="dlg-detail" class="sheet detail" aria-labelledby="detail-title">
+    <button id="detail-close" class="icon-btn detail-close" type="button" data-s-aria="closeDetail"><span aria-hidden="true">&times;</span></button>
+    <div id="detail-body" class="detail-body"></div>
+    <div id="detail-actions" class="detail-actions" role="group" data-s-aria="detailActions" hidden></div>
+  </dialog>
+
+  <dialog id="dlg-qibla" class="sheet qibla" aria-labelledby="qibla-title">
+    <div class="sheet-head">
+      <h2 id="qibla-title" data-s="qiblaTitle"></h2>
+      <form method="dialog"><button class="icon-btn" data-s-aria="close"><span aria-hidden="true">&times;</span></button></form>
+    </div>
+    <div id="qibla-body"></div>
+  </dialog>
+
+  <dialog id="dlg-directions" class="sheet" aria-labelledby="directions-title">
+    <div class="sheet-head">
+      <h2 id="directions-title" data-s="directionsTitle"></h2>
+      <form method="dialog"><button class="icon-btn" data-s-aria="close"><span aria-hidden="true">&times;</span></button></form>
+    </div>
+    <p id="directions-dest" class="directions-dest"></p>
+    <p id="directions-from" class="muted"></p>
+    <ul id="directions-links" class="directions-links"></ul>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>

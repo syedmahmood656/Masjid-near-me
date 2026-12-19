@@ -1,0 +1,94 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-17T21:56:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 3538218507,
+      "lat": 18.4025343,
+      "lon": 79.1860196,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "mazeed",
+        "religion": "muslim"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5616890687,
+      "lat": 18.4318119,
+      "lon": 79.1379615,
+      "tags": {
+        "addr:city": "Karimnagar",
+        "addr:postcode": "505001",
+        "addr:street": "Old bazar",
+        "amenity": "place_of_worship",
+        "name": "Masgid",
+        "religion": "muslim"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5616983958,
+      "lat": 18.4312411,
+      "lon": 79.1325284,
+      "tags": {
+        "addr:city": "Karimnagar",
+        "addr:postcode": "505001",
+        "amenity": "place_of_worship",
+        "name": "Masjid",
+        "religion": "muslim"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6837577463,
+      "lat": 18.440164,
+      "lon": 79.131982,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Masjid un Nabi (Ahle Sunnat wal Jamaat)",
+        "religion": "muslim",
+        "source": "survey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6847212765,
+      "lat": 18.4437598,
+      "lon": 79.1334963,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Sahethnagar Mohammadi Masjid",
+        "religion": "muslim",
+        "source": "survey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6853049402,
+      "lat": 18.4375227,
+      "lon": 79.1326881,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Kotla Shekhan Masjid",
+        "religion": "muslim",
+        "source": "survey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10820814107,
+      "lat": 18.4349716,
+      "lon": 79.1352723,
+      "tags": {
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    }
+  ]
+}
