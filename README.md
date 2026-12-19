@@ -1,4 +1,4 @@
-# Namaz Finder v2 (SIO Telangana)
+# Namaz Finder SIO KArimnagar
 
 Mobile-first web app to find masjids near you (or near a chosen place) with Azaan, Jamaat, Jumu'ah and Eid
 timings entered by organisers. **No prayer times are ever calculated.**
